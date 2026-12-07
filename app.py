@@ -6,9 +6,11 @@ from groq import Groq
 
 load_dotenv()
 
+MODEL_ID = "openai/gpt-oss-120b"
+
 st.set_page_config(page_title="AI Quiz Generator", page_icon="🧠", layout="centered")
 st.title("AI Quiz Generator")
-st.caption("Powered by Groq API (`llama-3.1-8b-instant`)")
+st.caption(f"Powered by Groq API (`{MODEL_ID}`)")
 
 # Get API key from environment or user input
 env_api_key = os.getenv("GROQ_API_KEY", "")
@@ -20,7 +22,7 @@ api_key = st.sidebar.text_input(
 )
 model_name = st.sidebar.selectbox(
     "Model",
-    options=["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
+    options=[MODEL_ID, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
     index=0,
 )
 
